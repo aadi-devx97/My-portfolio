@@ -79,14 +79,18 @@ export function FeaturedProject() {
         <div className="system-diagram" aria-label="System architecture diagram">
           <div className="diagram-header">
             <span className="diagram-title">System Architecture Flow</span>
-            <span className="diagram-badge">MERN Stack • Decoupled Architecture</span>
+            <span className="diagram-badge">
+              MERN Stack • Email-Verified Registration
+            </span>
           </div>
 
           <div className="diagram-flow">
             <div className="diagram-node node-client">
-              <span className="node-label">Client Application</span>
-              <span className="node-tech">React SPA + Context API</span>
-              <span className="node-detail">Protected routing & JWT Bearer injection</span>
+              <span className="node-label">Participant Web App</span>
+              <span className="node-tech">React + Vite + Tailwind CSS</span>
+              <span className="node-detail">
+                React Router, registration forms & dynamic team fields
+              </span>
             </div>
 
             <div className="diagram-arrow" aria-hidden="true">
@@ -95,9 +99,11 @@ export function FeaturedProject() {
             </div>
 
             <div className="diagram-node node-server">
-              <span className="node-label">Application Server</span>
+              <span className="node-label">Backend API</span>
               <span className="node-tech">Node.js + Express.js</span>
-              <span className="node-detail">Auth middleware, bcrypt, controllers</span>
+              <span className="node-detail">
+                Authentication, OTP verification, registration & Nodemailer
+              </span>
             </div>
 
             <div className="diagram-arrow" aria-hidden="true">
@@ -106,9 +112,11 @@ export function FeaturedProject() {
             </div>
 
             <div className="diagram-node node-database">
-              <span className="node-label">Cloud Database</span>
-              <span className="node-tech">MongoDB Atlas</span>
-              <span className="node-detail">User-scoped schemas & task documents</span>
+              <span className="node-label">Database</span>
+              <span className="node-tech">MongoDB + Mongoose</span>
+              <span className="node-detail">
+                Participant accounts & hackathon registration records
+              </span>
             </div>
           </div>
         </div>

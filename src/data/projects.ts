@@ -1,15 +1,102 @@
 import type { Project } from '../types/portfolio.ts'
 
 export const projects: Project[] = [
+
+  {
+    id: 'hackathon-registration-portal',
+    title: 'Hackathon Registration Portal',
+    subtitle: 'Full-Stack MERN Authentication & Registration System',
+    featured: true,
+    year: '2026',
+    badge: 'Featured Project',
+    description:
+      'A full-stack hackathon registration platform built with the MERN stack. Participants can create accounts, verify their email addresses through OTP, log in securely, and submit hackathon registrations with academic details, project information, and team members.',
+    techStack: [
+      'React',
+      'Vite',
+      'Tailwind CSS',
+      'React Router',
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+      'Mongoose',
+      'JWT',
+      'bcrypt',
+      'Nodemailer',
+      'Zod',
+    ],
+    liveUrl: 'https://hackathon-registration-portal-six.vercel.app/',
+    githubUrl: 'https://github.com/aadi-devx97/hackathon-registration-portal',
+    demoAvailable: true,
+
+    caseStudy: {
+      overview:
+        'The Hackathon Registration Portal is a full-stack MERN application designed to manage the complete participant registration journey. It includes account creation, email verification, secure authentication, hackathon registration, and a participant dashboard.',
+
+      problemStatement:
+        'Hackathon registration requires more than a simple form. Participants need to verify their email addresses, submit academic and project details, register team members, and receive confirmation. The application brings these workflows together while protecting participant data.',
+
+      architecture: {
+        frontend: [
+          'React application built using Vite',
+          'Tailwind CSS for responsive user interface styling',
+          'React Router for navigation between application pages',
+          'Dynamic team-member fields and participant registration forms',
+          'Frontend validation and backend API integration',
+        ],
+
+        backend: [
+          'Node.js and Express.js REST API',
+          'Structured routes, controllers, and service layers',
+          'Authentication endpoints for signup, OTP verification, resend OTP, and login',
+          'Hackathon registration endpoints for submitting and retrieving entries',
+          'Nodemailer integration for OTP and confirmation emails',
+        ],
+
+        database: [
+          'MongoDB database with Mongoose',
+          'User and hackathon registration data managed through backend models',
+          'Participant registration retrieval through authenticated endpoints',
+        ],
+
+        security: [
+          'Password hashing using bcrypt',
+          'Six-digit email OTP verification with hashed storage',
+          'OTP expiration after 10 minutes and resend functionality',
+          'JWT-based authentication and protected routes',
+          'Zod backend validation',
+          'Rate limiting on authentication and OTP endpoints',
+          'Duplicate-registration prevention',
+        ],
+      },
+
+      keyHighlights: [
+        'Email OTP verification with hashed storage, expiration, and resend functionality',
+        'JWT-based authentication with protected application routes',
+        'Dynamic team-member registration with academic and project details',
+        'Automated registration confirmation emails using Nodemailer',
+        'Backend input validation using Zod',
+        'Rate limiting and duplicate-registration prevention',
+        'Participant dashboard displaying registration details',
+      ],
+
+      futureImprovements: [
+        'Administrator dashboard for managing hackathon registrations',
+        'Advanced registration analytics and reporting',
+        'Expanded automated testing for complete registration workflows',
+      ],
+    },
+  },
+
   {
     id: 'productivity-dashboard-v2',
     title: 'Productivity Dashboard V2',
     subtitle: 'Full-Stack MERN Task & Workflow System',
-    featured: true,
+    featured: false,
     year: 'Around August 2026',
-    badge: 'Featured Project',
+    badge: 'Full Stack App',
     description:
-      'A full-stack productivity web application built with the MERN stack. Designed with secure JWT authentication, user-isolated task storage in MongoDB Atlas, real-time status filtering, and dark/light mode responsiveness.',
+      'A full-stack MERN productivity dashboard with JWT authentication, bcrypt password hashing, user-scoped task management, search and filtering, productivity statistics, mission tracking, a calendar widget, and persistent dark/light themes. Includes 26 automated backend tests using Jest and Supertest.',
     techStack: [
       'React',
       'Node.js',
@@ -24,48 +111,6 @@ export const projects: Project[] = [
     liveUrl: 'https://productivity-dashboard-x.netlify.app/',
     githubUrl: 'https://github.com/aadi-devx97/productivity-dashboard',
     demoAvailable: true,
-    caseStudy: {
-      overview:
-        'Productivity Dashboard V2 addresses personal task tracking through a structured full-stack architecture. The application enforces complete user isolation with token-based authentication and provides an uncluttered workspace for managing daily goals, search filtering, and theme preferences.',
-      problemStatement:
-        'Standard client-only todo lists lack secure multi-device synchronization and persistent user data isolation. This project builds a production-grade full-stack architecture with decoupled frontend and backend services.',
-      architecture: {
-        frontend: [
-          'React component tree with clean state separation',
-          'Context API managing global auth token & user state',
-          'Client-side routing with protected route guards via React Router',
-          'Fetch API wrapper injecting JWT Bearer authorization headers',
-        ],
-        backend: [
-          'Node.js and Express RESTful API with structured controllers',
-          'Auth middleware verifying JWT tokens on all task endpoints',
-          'Input validation and centralized error handling routines',
-          'CORS and environment-based configuration for cloud deployment',
-        ],
-        database: [
-          'MongoDB Atlas cloud database cluster',
-          'Mongoose schemas with strict data types and relational user references',
-          'User-scoped querying ensuring users can only read and mutate their own tasks',
-        ],
-        security: [
-          'Password hashing using bcrypt before database persistence',
-          'Signed JSON Web Tokens (JWT) for stateless session validation',
-          'Protected backend routes rejecting requests missing valid bearer tokens',
-          'Auto-logout logic triggered upon expired or invalidated credentials',
-        ],
-      },
-      keyHighlights: [
-        'Complete CRUD operations: create, edit, toggle complete, and delete tasks',
-        'Multi-criteria task filtering (All, Pending, Completed) with instant search',
-        'Dark / Light theme persistence for comfortable day and night usage',
-        'Personalized dashboard greeting and organized layout structure',
-      ],
-      futureImprovements: [
-        'Calendar view integration and scheduled deadline reminders',
-        'Productivity analytics and completion trends over time',
-        'Drag-and-drop task reordering',
-      ],
-    },
   },
   {
     id: 'notes-app',
@@ -90,27 +135,7 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/aadi-devx97/notes-app',
     demoAvailable: true,
   },
-  {
-    id: 'task-manager-v2',
-    title: 'Task Manager V2',
-    subtitle: 'Responsive Task Workflow Application with REST API',
-    featured: false,
-    year: 'Around March 2026',
-    badge: 'Full-Stack Web App',
-    description:
-      'A responsive full-stack task manager constructed with vanilla JavaScript and an Express REST API backend. Provides task creation, priority labels, search and filtering mechanisms, input sanitization, and mobile-friendly layouts.',
-    techStack: [
-      'JavaScript (ES6+)',
-      'Node.js',
-      'Express.js',
-      'REST API',
-      'HTML5',
-      'CSS3',
-    ],
-    liveUrl: 'https://task-manager-aadi.netlify.app/',
-    githubUrl: 'https://github.com/aadi-devx97/task-manager-v2',
-    demoAvailable: true,
-  },
+  
   {
     id: 'weather-app',
     title: 'Modern Weather App',
@@ -128,7 +153,8 @@ export const projects: Project[] = [
       'Geolocation API',
     ],
     githubUrl: 'https://github.com/aadi-devx97/weather-app',
-    demoAvailable: false,
+    liveUrl: 'https://weather-app-x97.netlify.app/',
+    demoAvailable: true,
   },
 ]
 
