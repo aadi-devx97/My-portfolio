@@ -146,26 +146,40 @@ const navLinks = [
     }
   }
 
+  let headerAbort: AbortController | null = null;
+
   function initHeader() {
+    headerAbort?.abort();
+    headerAbort = new AbortController();
+    const { signal } = headerAbort;
+
     const initialTheme = getSavedTheme() ?? getSystemTheme();
     applyTheme(initialTheme);
 
     const themeBtn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
-    themeBtn?.addEventListener('click', () => {
-      const current =
-        document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-      const next = current === 'dark' ? 'light' : 'dark';
-      saveTheme(next);
-      applyTheme(next);
-    });
+    themeBtn?.addEventListener(
+      'click',
+      () => {
+        const current =
+          document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+        const next = current === 'dark' ? 'light' : 'dark';
+        saveTheme(next);
+        applyTheme(next);
+      },
+      { signal }
+    );
 
     if (window.matchMedia) {
       const media = window.matchMedia('(prefers-color-scheme: dark)');
-      media.addEventListener('change', (event) => {
-        if (!getSavedTheme()) {
-          applyTheme(event.matches ? 'dark' : 'light');
-        }
-      });
+      media.addEventListener(
+        'change',
+        (event) => {
+          if (!getSavedTheme()) {
+            applyTheme(event.matches ? 'dark' : 'light');
+          }
+        },
+        { signal }
+      );
     }
 
     const menuBtn = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
@@ -190,37 +204,55 @@ const navLinks = [
       }
     }
 
-    menuBtn.addEventListener('click', () => {
-      const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
-      setMenuOpen(!isOpen);
-    });
+    menuBtn.addEventListener(
+      'click',
+      () => {
+        const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+        setMenuOpen(!isOpen);
+      },
+      { signal }
+    );
 
-    mobileMenu.addEventListener('click', (event) => {
-      const target = event.target as HTMLElement | null;
-      if (target?.closest('a')) {
-        setMenuOpen(false);
-      }
-    });
+    mobileMenu.addEventListener(
+      'click',
+      (event) => {
+        const target = event.target as HTMLElement | null;
+        if (target?.closest('a')) {
+          setMenuOpen(false);
+        }
+      },
+      { signal }
+    );
 
-    document.addEventListener('keydown', (event) => {
-      if (
-        event.key === 'Escape' &&
-        menuBtn.getAttribute('aria-expanded') === 'true'
-      ) {
-        setMenuOpen(false, true);
-      }
-    });
+    document.addEventListener(
+      'keydown',
+      (event) => {
+        if (
+          event.key === 'Escape' &&
+          menuBtn.getAttribute('aria-expanded') === 'true'
+        ) {
+          setMenuOpen(false, true);
+        }
+      },
+      { signal }
+    );
 
     const desktopMedia = window.matchMedia('(min-width: 48rem)');
-    desktopMedia.addEventListener('change', (event) => {
-      if (event.matches && menuBtn.getAttribute('aria-expanded') === 'true') {
-        setMenuOpen(false);
-      }
-    });
+    desktopMedia.addEventListener(
+      'change',
+      (event) => {
+        if (event.matches && menuBtn.getAttribute('aria-expanded') === 'true') {
+          setMenuOpen(false);
+        }
+      },
+      { signal }
+    );
   }
 
-  initHeader();
-  initCurrentSection();
+  document.addEventListener('astro:page-load', () => {
+    initHeader();
+    initCurrentSection();
+  });
 </script>
 
 <style>

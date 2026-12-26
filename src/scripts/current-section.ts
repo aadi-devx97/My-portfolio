@@ -1,10 +1,13 @@
+let activeObserver: IntersectionObserver | null = null;
+
 export function initCurrentSection() {
+  activeObserver?.disconnect();
+  activeObserver = null;
+
   const sectionIds = ['work', 'about', 'contact'];
   const sections = sectionIds
     .map((id) => document.getElementById(id))
     .filter((el): el is HTMLElement => el !== null);
-
-  if (sections.length === 0) return;
 
   const navLinks = Array.from(
     document.querySelectorAll<HTMLAnchorElement>('[data-section-link]')
@@ -23,13 +26,18 @@ export function initCurrentSection() {
     });
   }
 
+  if (sections.length === 0) {
+    setActive(null);
+    return;
+  }
+
   if (!('IntersectionObserver' in window)) {
     return;
   }
 
   const visibleSections = new Set<string>();
 
-  const observer = new IntersectionObserver(
+  activeObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         const id = entry.target.id;
@@ -49,5 +57,5 @@ export function initCurrentSection() {
     }
   );
 
-  sections.forEach((section) => observer.observe(section));
+  sections.forEach((section) => activeObserver?.observe(section));
 }

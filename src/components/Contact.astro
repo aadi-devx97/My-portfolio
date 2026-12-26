@@ -83,20 +83,24 @@ const whatsappHref = contact.whatsappNumber
 </section>
 
 <script>
-  const copyButtons = document.querySelectorAll<HTMLButtonElement>('[data-copy-email]');
+  document.addEventListener('astro:page-load', () => {
+    const copyButtons = document.querySelectorAll<HTMLButtonElement>('[data-copy-email]');
 
-  copyButtons.forEach((button) => {
-    button.addEventListener('click', async () => {
-      const email = button.dataset.copyEmail;
-      const status = button.parentElement?.querySelector<HTMLElement>('[data-copy-status]');
-      if (!email) return;
+    copyButtons.forEach((button) => {
+      if (button.dataset.bound === 'true') return;
+      button.dataset.bound = 'true';
+      button.addEventListener('click', async () => {
+        const email = button.dataset.copyEmail;
+        const status = button.parentElement?.querySelector<HTMLElement>('[data-copy-status]');
+        if (!email) return;
 
-      try {
-        await navigator.clipboard.writeText(email);
-        if (status) status.textContent = 'Copied.';
-      } catch {
-        if (status) status.textContent = `Copy manually: ${email}`;
-      }
+        try {
+          await navigator.clipboard.writeText(email);
+          if (status) status.textContent = 'Copied.';
+        } catch {
+          if (status) status.textContent = `Copy manually: ${email}`;
+        }
+      });
     });
   });
 </script>
