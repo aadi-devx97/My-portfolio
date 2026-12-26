@@ -1,8 +1,8 @@
 ---
 const navLinks = [
-  { label: 'Work', href: '/#work' },
-  { label: 'About', href: '/#about' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'Work', href: '/#work', section: 'work' },
+  { label: 'About', href: '/#about', section: 'about' },
+  { label: 'Contact', href: '/#contact', section: 'contact' },
   { label: 'Resume', href: '/resume.pdf', external: true },
 ];
 ---
@@ -19,10 +19,14 @@ const navLinks = [
               <a
                 class="site-header__link"
                 href={item.href}
+                data-section-link={item.section}
                 target={item.external ? '_blank' : undefined}
                 rel={item.external ? 'noopener noreferrer' : undefined}
               >
-                {item.label}
+                {item.section && (
+                  <span class="site-header__dot" aria-hidden="true" />
+                )}
+                <span>{item.label}</span>
               </a>
             </li>
           ))
@@ -74,10 +78,14 @@ const navLinks = [
               <a
                 class="mobile-menu__link"
                 href={item.href}
+                data-section-link={item.section}
                 target={item.external ? '_blank' : undefined}
                 rel={item.external ? 'noopener noreferrer' : undefined}
               >
-                {item.label}
+                {item.section && (
+                  <span class="site-header__dot" aria-hidden="true" />
+                )}
+                <span>{item.label}</span>
               </a>
             </li>
           ))
@@ -88,6 +96,8 @@ const navLinks = [
 </header>
 
 <script>
+  import { initCurrentSection } from '../scripts/current-section';
+
   const STORAGE_KEY = 'theme';
 
   function getSystemTheme(): 'light' | 'dark' {
@@ -210,10 +220,14 @@ const navLinks = [
   }
 
   initHeader();
+  initCurrentSection();
 </script>
 
 <style>
   .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
     background-color: var(--color-page);
     color: var(--color-text);
     border-bottom: 3px solid var(--color-text);
@@ -252,10 +266,28 @@ const navLinks = [
   }
 
   .site-header__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
     color: var(--color-text);
     font-weight: 600;
     font-size: var(--text-sm);
     padding-block: var(--space-1);
+  }
+
+  .site-header__dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    border: 2px solid var(--color-text);
+    background-color: transparent;
+    opacity: 0;
+    transition: opacity 150ms ease, background-color 150ms ease;
+  }
+
+  [data-section-link][data-active='true'] .site-header__dot {
+    opacity: 1;
+    background-color: var(--color-text);
   }
 
   .site-header__actions {
@@ -324,6 +356,7 @@ const navLinks = [
   .mobile-menu__link {
     display: flex;
     align-items: center;
+    gap: 0.5rem;
     min-height: 2.75rem;
     padding-inline: var(--space-1);
     border-radius: var(--radius-sm);

@@ -70,6 +70,12 @@ const { title, summary, line, stack, liveUrl, codeUrl, cover } = project.data;
     border: 1px solid var(--color-line-neutral);
     border-left: 4px solid var(--station-color, var(--color-line-neutral));
     padding: var(--space-2);
+    transition: border-color 150ms ease;
+  }
+
+  .stop:hover .stop__content,
+  .stop:focus-within .stop__content {
+    border-color: var(--station-color, var(--color-text));
   }
 
   .stop__title {
