@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout>
+  <section class="hero-placeholder">
+    <div class="container hero-placeholder__inner">
+      <h1 class="hero-placeholder__title">
+        I build web apps from database to interface.
+      </h1>
+      <p class="hero-placeholder__subtitle">
+        Full-stack developer and BBA student, looking for a software internship.
+      </p>
+      <div class="hero-placeholder__actions">
+        <a class="btn btn-primary" href="#work">See my work</a>
+        <a class="btn btn-outline-hero" href="#services">Need something built?</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="phase-note">
+    <div class="container">
+      <p class="phase-note__text">
+        Phase 1 foundation ready — tokens, typography, layout, theme toggle, and accessible header.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-placeholder {
+    background-color: var(--surface-hero);
+    color: var(--text-on-hero);
+    padding-block: clamp(3rem, 7vw, 5.5rem);
+  }
+
+  .hero-placeholder :focus-visible {
+    outline-color: var(--focus-ring-on-hero);
+  }
+
+  .hero-placeholder__inner {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 46rem;
+    margin-inline: 0;
+  }
+
+  .hero-placeholder__title {
+    font-size: var(--text-hero);
+    color: var(--text-on-hero);
+  }
+
+  .hero-placeholder__subtitle {
+    font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+    color: var(--text-on-hero-muted);
+    max-width: 38ch;
+  }
+
+  .hero-placeholder__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.875rem;
+    padding-top: 0.5rem;
+  }
+
+  .phase-note {
+    padding-block: 3rem;
+  }
+
+  .phase-note__text {
+    color: var(--text-secondary);
+  }
+</style>
