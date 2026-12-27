@@ -2,7 +2,7 @@
 title: Productivity Dashboard
 summary: A task workspace with progress, focus list, search, filters and themes.
 order: 3
-line: magenta
+tint: dashboard
 stack:
   - React
   - Vite
@@ -13,6 +13,16 @@ stack:
 liveUrl: https://productivity-dashboard-x.netlify.app/
 codeUrl: https://github.com/aadi-devx97/productivity-dashboard
 demoNote: The first request may take 30 to 40 seconds while the server wakes.
+cover:
+  src: ./cover.png
+  alt: Productivity Dashboard overview
+screenshots:
+  - src: ./tasks.png
+    alt: Productivity Dashboard task management view
+    caption: Tasks can be reviewed and organised from one workspace.
+  - src: ./theme.png
+    alt: Productivity Dashboard alternate theme
+    caption: Theme support keeps the workspace comfortable in different settings.
 draft: false
 ---
 

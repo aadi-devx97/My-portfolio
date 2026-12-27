@@ -2,7 +2,7 @@
 title: HackathonHub
 summary: A hackathon website with email-verified accounts and team registration.
 order: 2
-line: orange
+tint: hackathon
 stack:
   - React
   - Tailwind CSS
@@ -13,6 +13,16 @@ stack:
 liveUrl: https://hackathon-registration-portal-six.vercel.app
 codeUrl: https://github.com/aadi-devx97/hackathon-registration-portal
 demoNote: The first request may take 30 to 40 seconds while the server wakes.
+cover:
+  src: ./cover.png
+  alt: HackathonHub landing page
+screenshots:
+  - src: ./registration.png
+    alt: HackathonHub registration form
+    caption: Structured registration collects the team information organisers need.
+  - src: ./submission.png
+    alt: HackathonHub submitted registration view
+    caption: Participants can review their submitted entry.
 draft: false
 ---
 

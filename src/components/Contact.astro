@@ -9,11 +9,11 @@ const { contact } = Astro.props;
 const whatsappHref = `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(contact.whatsappPrefill)}`;
 ---
 
-<section id="contact" class="route-node route-node--terminus contact">
-  <span class="route-marker route-marker--terminus" aria-hidden="true"></span>
+<section id="contact" class="contact">
 
   <div class="contact__inner">
-    <h2 class="section-title">Contact</h2>
+    <p class="eyebrow">Let’s talk</p>
+    <h2 class="section-title">Have a role or a project?</h2>
     <p class="contact__lead">
       End of the line. Reach out for software internships or project work.
     </p>
@@ -99,6 +99,14 @@ const whatsappHref = `https://wa.me/${contact.whatsappNumber}?text=${encodeURICo
   .contact__inner {
     display: grid;
     gap: var(--space-3);
+    padding: clamp(2rem, 6vw, 4.5rem) clamp(1.35rem, 5vw, 4rem);
+    margin-block: var(--section-gap);
+    text-align: center;
+    border: 1px solid var(--glass-edge);
+    border-radius: clamp(1.5rem, 4vw, 2.5rem);
+    background: linear-gradient(125deg, color-mix(in srgb, var(--glass-strong) 86%, transparent), var(--glass));
+    box-shadow: var(--shadow-glass), inset 0 1px 0 var(--glass-edge);
+    backdrop-filter: blur(22px) saturate(150%);
   }
 
   .contact__lead {
@@ -110,13 +118,14 @@ const whatsappHref = `https://wa.me/${contact.whatsappNumber}?text=${encodeURICo
     padding: 0;
     display: grid;
     gap: var(--space-2);
+    justify-content: center;
   }
 
   .contact__item {
     display: grid;
     gap: 0.25rem;
     padding-bottom: var(--space-2);
-    border-bottom: 1px solid var(--color-line-neutral);
+    border-bottom: 1px solid var(--glass-edge);
   }
 
   .contact__item:last-child {
@@ -137,6 +146,7 @@ const whatsappHref = `https://wa.me/${contact.whatsappNumber}?text=${encodeURICo
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-2);
+    justify-content: center;
   }
 
   .contact__copy {

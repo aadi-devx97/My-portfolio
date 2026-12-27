@@ -11,11 +11,11 @@ const { services, contact } = Astro.props;
 const whatsappHref = `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(contact.whatsappPrefill)}`;
 ---
 
-<section id="services" class="route-node services">
-  <span class="route-marker route-marker--station" aria-hidden="true"></span>
+<section id="services" class="services">
 
   <div class="services__inner">
-    <h2 class="section-title">Services</h2>
+    <p class="eyebrow">Services</p>
+    <h2 class="section-title">Built to be clear, useful and ready to grow.</h2>
 
     <div class="services__grid">
       {
@@ -50,6 +50,7 @@ const whatsappHref = `https://wa.me/${contact.whatsappNumber}?text=${encodeURICo
   .services__inner {
     display: grid;
     gap: var(--space-3);
+    padding-block: var(--section-gap);
   }
 
   .services__grid {
@@ -67,15 +68,19 @@ const whatsappHref = `https://wa.me/${contact.whatsappNumber}?text=${encodeURICo
     display: grid;
     gap: var(--space-2);
     align-content: start;
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-line-neutral);
-    padding: var(--space-3);
-    transition: border-color 150ms ease;
+    background: var(--glass);
+    border: 1px solid var(--glass-edge);
+    border-radius: var(--radius-md);
+    padding: clamp(1.4rem, 3vw, 2rem);
+    box-shadow: var(--shadow-glass), inset 0 1px 0 var(--glass-edge);
+    backdrop-filter: blur(18px) saturate(145%);
+    transition: border-color 150ms ease, transform 150ms ease;
   }
 
   .service-card:hover,
   .service-card:focus-within {
-    border-color: var(--color-text);
+    border-color: var(--color-accent);
+    transform: translateY(-3px);
   }
 
   .service-card__title {
@@ -97,7 +102,7 @@ const whatsappHref = `https://wa.me/${contact.whatsappNumber}?text=${encodeURICo
   .service-card__start {
     font-size: var(--text-sm);
     color: var(--color-text-soft);
-    border-top: 1px solid var(--color-line-neutral);
+    border-top: 1px solid var(--glass-edge);
     padding-top: var(--space-2);
   }
 

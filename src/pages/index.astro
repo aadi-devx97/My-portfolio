@@ -18,18 +18,44 @@ const stations = (
 ---
 
 <BaseLayout>
-  <Hero profile={profile} stations={stations} />
+  <Hero profile={profile} />
 
   <div class="container">
-    <div class="route-track">
-      <section id="work" aria-label="Work">
-        <h2 class="sr-only">Work</h2>
-        {stations.map((project) => <Station project={project} />)}
-      </section>
+    <About profile={profile} skills={skills} education={education} />
+  </div>
 
-      <Services services={services} contact={contact} />
-      <About profile={profile} skills={skills} education={education} />
-      <Contact contact={contact} />
+  <section id="work" class="work" aria-labelledby="work-title">
+    <div class="container">
+      <div class="work__heading">
+        <p class="eyebrow">Selected work</p>
+        <h2 id="work-title" class="section-title">Three ways I turn a real workflow into a web app.</h2>
+      </div>
+      <div class="work__stack">
+        {stations.map((project) => <Station project={project} />)}
+      </div>
     </div>
+  </section>
+
+  <div class="container">
+    <Services services={services} contact={contact} />
+    <Contact contact={contact} />
   </div>
 </BaseLayout>
+
+<style>
+  .work {
+    padding-block: var(--section-gap);
+  }
+
+  .work__heading {
+    display: grid;
+    gap: var(--space-2);
+    max-width: 49rem;
+    margin-bottom: var(--space-6);
+  }
+
+  .work__stack {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4.5rem);
+  }
+</style>

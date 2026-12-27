@@ -7,7 +7,7 @@ export function initCurrentSection() {
   scrollAbort?.abort();
   scrollAbort = new AbortController();
 
-  const sectionIds = ['work', 'about', 'contact'];
+  const sectionIds = ['work', 'about', 'services', 'contact'];
   const sections = sectionIds
     .map((id) => document.getElementById(id))
     .filter((el): el is HTMLElement => el !== null);

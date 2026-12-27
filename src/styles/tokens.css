@@ -1,15 +1,15 @@
 :root {
-  /* Font family (Overpass, self-hosted) */
-  --font-sans: 'Overpass Variable', 'Overpass', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Manrope Variable', Manrope, system-ui, -apple-system, sans-serif;
+  --font-display: 'Sora Variable', Sora, system-ui, sans-serif;
   --font-ja: system-ui, -apple-system, 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
 
   /* Type scale */
   --text-body: 1.0625rem;   /* 17px */
   --text-sm: 0.9375rem;     /* 15px */
   --text-xs: 0.875rem;      /* 14px */
-  --text-project: 1.375rem; /* 22px */
-  --text-h2: clamp(1.625rem, 1.45rem + 0.8vw, 2rem);     /* 26px phone -> 32px desktop */
-  --text-hero: clamp(2.25rem, 1.7rem + 2.4vw, 3.5rem);   /* 36px phone -> 56px desktop */
+  --text-project: clamp(1.6rem, 1.35rem + 1vw, 2.5rem);
+  --text-h2: clamp(2rem, 1.45rem + 2vw, 3.35rem);
+  --text-hero: clamp(2.7rem, 1.8rem + 4vw, 4.8rem);
 
   /* Spacing scale (steps of 8px) */
   --space-1: 0.5rem;  /* 8px */
@@ -22,42 +22,45 @@
   --section-gap: clamp(4rem, 3rem + 3vw, 6rem); /* 64px phone -> 96px desktop */
 
   /* Layout */
-  --container-max: 70rem;
+  --container-max: 73.75rem;
   --gutter: clamp(1rem, 4vw, 2.5rem);
   --measure-max: 68ch;
-  --radius-sm: 0.25rem;
-  --radius-md: 0.5rem;
-  --header-height: 4.5rem;
+  --radius-sm: 0.75rem;
+  --radius-md: 1.5rem;
+  --header-height: 5rem;
 
-  /* Line map colours — Light theme (default) */
-  --color-page: #F4F5F1;
-  --color-surface: #FFFFFF;
-  --color-text: #111311;
-  --color-text-soft: #4C524C;
-  --color-line-neutral: #D5D9D1;
-
-  --color-line-green: #007A4D;
-  --color-line-orange: #B84305;
-  --color-line-magenta: #B81E66;
-  --color-line-blue: #1F5FBF;
-  --color-line-amber: #85560F;
+  --color-page: #FFF3EA;
+  --color-surface: rgba(255, 255, 255, 0.5);
+  --color-text: #2A1019;
+  --color-text-soft: #6E4A52;
+  --color-line-neutral: rgba(92, 42, 55, 0.2);
+  --color-accent: #C2460A;
+  --color-raspberry: #C2185B;
+  --color-amber: #8A5A00;
+  --glass: rgba(255, 255, 255, 0.5);
+  --glass-strong: rgba(255, 253, 249, 0.72);
+  --glass-edge: rgba(102, 38, 59, 0.18);
+  --shadow-glass: 0 30px 70px -38px rgba(76, 16, 38, 0.42);
+  --glow-split: #C97B52;
+  --glow-hackathon: #2F8F68;
+  --glow-dashboard: #E0517A;
 
   color-scheme: light;
 }
 
 :root[data-theme='dark'] {
-  /* Line map colours — Dark theme */
-  --color-page: #101211;
-  --color-surface: #191C1A;
-  --color-text: #EEF1EC;
-  --color-text-soft: #AEB5AD;
-  --color-line-neutral: #2E332F;
-
-  --color-line-green: #35C789;
-  --color-line-orange: #FF8A3D;
-  --color-line-magenta: #F06AAA;
-  --color-line-blue: #6FA8FF;
-  --color-line-amber: #D9A441;
+  --color-page: #160C12;
+  --color-surface: rgba(255, 255, 255, 0.07);
+  --color-text: #FFF4EC;
+  --color-text-soft: #D6BDB4;
+  --color-line-neutral: rgba(255, 244, 236, 0.18);
+  --color-accent: #FF7A3D;
+  --color-raspberry: #FF3D7F;
+  --color-amber: #FFC247;
+  --glass: rgba(255, 255, 255, 0.07);
+  --glass-strong: rgba(255, 255, 255, 0.12);
+  --glass-edge: rgba(255, 255, 255, 0.18);
+  --shadow-glass: 0 30px 70px -38px rgba(0, 0, 0, 0.72);
 
   color-scheme: dark;
 }

@@ -1,13 +1,14 @@
 # Aadi Jain — Developer Portfolio
 
-Personal portfolio built with **Astro 7**, **TypeScript**, and **plain CSS** using the **Line map** design.
+Personal portfolio built with **Astro 7**, **TypeScript**, and **plain CSS** using the **Ember Glass** design.
 
 ## Tech stack
 
 - **Framework:** Astro 7 (static output)
 - **Language:** TypeScript (`strict`)
-- **Styling:** Plain CSS with design tokens (`src/styles/tokens.css`) and CSS scroll-driven route fill
-- **Typography:** Self-hosted Overpass (`@fontsource-variable/overpass`)
+- **Styling:** Plain CSS with Ember Glass design tokens (`src/styles/tokens.css`)
+- **Typography:** Self-hosted Sora and Manrope
+- **Hero:** Lazy-loaded Three.js glass-stack scene with reduced-motion and WebGL fallbacks
 - **Sitemap:** `@astrojs/sitemap`
 
 ## Project structure
@@ -15,7 +16,7 @@ Personal portfolio built with **Astro 7**, **TypeScript**, and **plain CSS** usi
 ```text
 src/
 ├── assets/               # Static optimised images (e.g. aadi-photo.webp)
-├── components/           # Header, Hero, Station, Services, About, Contact, Footer
+├── components/           # Header, Hero, project cards, Services, About, Contact, Footer
 ├── content/projects/     # One folder per project (index.md + screenshots)
 ├── content.config.ts     # Project content collection schema
 ├── data/                 # Typed site data (profile, skills, education, services, contact)

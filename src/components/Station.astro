@@ -7,20 +7,20 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, summary, line, stack, liveUrl, codeUrl, demoNote, cover } =
+const { title, summary, tint, stack, liveUrl, codeUrl, demoNote, cover } =
   project.data;
 const caseStudyUrl = `/work/${project.id}/`;
 ---
 
 <article
-  id={`station-${project.id}`}
-  class:list={['route-node', 'station', { 'station--with-media': Boolean(cover) }]}
-  data-line={line}
+  id={`project-${project.id}`}
+  class:list={['project-card', `project-card--${tint}`, { 'project-card--with-media': Boolean(cover) }]}
+  data-project-card
 >
-  <span class="route-marker route-marker--station" aria-hidden="true"></span>
-
-  <div class="station__grid">
-    <div class="station__body">
+  <div class="project-card__glow" aria-hidden="true"></div>
+  <div class="project-card__grid">
+    <div class="project-card__body">
+      <p class="eyebrow">0{project.data.order} · Case study</p>
       <h3 class="station__title">
         <a class="station__title-link" href={caseStudyUrl}>
           {title}
@@ -40,7 +40,7 @@ const caseStudyUrl = `/work/${project.id}/`;
 
       {demoNote && <p class="station__note">{demoNote}</p>}
 
-      <div class="station__links">
+      <div class="project-card__links">
         <a href={caseStudyUrl}>Read case study</a>
         {liveUrl && (
           <a href={liveUrl} target="_blank" rel="noopener noreferrer">
@@ -57,7 +57,7 @@ const caseStudyUrl = `/work/${project.id}/`;
 
     {
       cover && (
-        <div class="station__media">
+        <div class="project-card__media">
           <a
             class="station__media-link"
             href={caseStudyUrl}
@@ -65,7 +65,6 @@ const caseStudyUrl = `/work/${project.id}/`;
           >
             <figure
               class="screenshot-frame"
-              data-line={line}
               transition:name={`project-media-${project.id}`}
             >
               <Image
@@ -73,7 +72,7 @@ const caseStudyUrl = `/work/${project.id}/`;
                 alt={cover.alt}
                 widths={[480, 800]}
                 sizes="(max-width: 48rem) 100vw, 60vw"
-                class="screenshot-frame__img"
+              class="screenshot-frame__img"
               />
             </figure>
           </a>
@@ -84,26 +83,43 @@ const caseStudyUrl = `/work/${project.id}/`;
 </article>
 
 <style>
-  .station__grid {
+  .project-card {
+    --project-glow: var(--glow-split);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(1.35rem, 3vw, 2.5rem);
+    border: 1px solid var(--glass-edge);
+    border-radius: clamp(1.5rem, 3vw, 2rem);
+    background: var(--glass);
+    box-shadow: var(--shadow-glass), inset 0 1px 0 var(--glass-edge);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+  }
+  .project-card--hackathon { --project-glow: var(--glow-hackathon); }
+  .project-card--dashboard { --project-glow: var(--glow-dashboard); }
+  .project-card__glow { position: absolute; z-index: -1; width: 31rem; height: 31rem; border-radius: 50%; right: -16rem; top: -18rem; opacity: .38; background: radial-gradient(circle, var(--project-glow), transparent 68%); filter: blur(3px); }
+  .project-card__grid {
     display: grid;
     gap: var(--space-3);
     align-items: start;
   }
 
   @media (min-width: 48rem) {
-    .station--with-media .station__grid {
-      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-      gap: var(--space-4);
+    .project-card--with-media .project-card__grid {
+      grid-template-columns: minmax(16rem, 0.82fr) minmax(0, 1.18fr);
+      gap: clamp(1.5rem, 4vw, 3.5rem);
     }
   }
 
-  .station__body {
+  .project-card__body {
     display: grid;
     gap: var(--space-2);
   }
 
   .station__title {
     font-size: var(--text-project);
+    font-family: var(--font-display);
     font-weight: 700;
     color: var(--color-text);
   }
@@ -116,14 +132,12 @@ const caseStudyUrl = `/work/${project.id}/`;
     text-decoration: underline;
   }
 
-  .station__media-link {
+  .project-card__media, .station__media-link {
     display: block;
     text-decoration: none;
   }
 
-  .station__summary {
-    color: var(--color-text);
-  }
+  .station__summary { color: var(--color-text-soft); }
 
   .station__stack {
     list-style: none;
@@ -136,9 +150,9 @@ const caseStudyUrl = `/work/${project.id}/`;
   .station__tech {
     font-size: var(--text-xs);
     color: var(--color-text-soft);
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-line-neutral);
-    border-radius: var(--radius-sm);
+    background-color: color-mix(in srgb, var(--glass-strong) 70%, transparent);
+    border: 1px solid var(--glass-edge);
+    border-radius: 999px;
     padding: 0.15rem 0.5rem;
   }
 
@@ -147,7 +161,7 @@ const caseStudyUrl = `/work/${project.id}/`;
     color: var(--color-text-soft);
   }
 
-  .station__links {
+  .project-card__links {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
@@ -157,19 +171,39 @@ const caseStudyUrl = `/work/${project.id}/`;
 
   .screenshot-frame {
     margin: 0;
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-line-neutral);
-    border-top: 6px solid var(--station-color, var(--color-text));
-    transition: border-color 150ms ease;
+    overflow: hidden;
+    border: 1px solid var(--glass-edge);
+    border-radius: 1rem;
+    background: var(--glass-strong);
+    box-shadow: 0 30px 45px -28px rgba(0, 0, 0, .7);
+    transform: perspective(1200px) rotateY(-5deg) rotateX(2deg);
+    transition: transform 220ms ease;
   }
-
-  .station:hover .screenshot-frame,
-  .station:focus-within .screenshot-frame {
-    border-color: var(--station-color, var(--color-text));
+  .project-card:hover .screenshot-frame, .project-card:focus-within .screenshot-frame { transform: perspective(1200px) rotateY(-1deg) rotateX(0deg) translateY(-3px); }
+  .station__media-link { border-radius: inherit; }
+  .screenshot-frame__img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; }
+  @media (min-width: 56rem) and (min-height: 48rem) {
+    .project-card { position: sticky; top: 6.25rem; }
+    .project-card:nth-child(2) { top: 7.5rem; }
+    .project-card:nth-child(3) { top: 8.75rem; }
   }
-
-  .screenshot-frame__img {
-    width: 100%;
-    height: auto;
-  }
+  @media (prefers-reduced-motion: reduce) { .screenshot-frame { transition: none; transform: none; } }
+  @supports not (backdrop-filter: blur(2px)) { .project-card { background: var(--glass-strong); } }
 </style>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('[data-project-card]').forEach((card) => {
+      card.addEventListener('pointermove', (event) => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const frame = card.querySelector<HTMLElement>('.screenshot-frame');
+        if (!frame) return;
+        const box = card.getBoundingClientRect();
+        const x = (event.clientX - box.left) / box.width - 0.5;
+        const y = (event.clientY - box.top) / box.height - 0.5;
+        frame.style.transform = `perspective(1200px) rotateY(${x * -5 - 3}deg) rotateX(${y * 3}deg) translateY(-3px)`;
+      });
+      card.addEventListener('pointerleave', () => { const frame = card.querySelector<HTMLElement>('.screenshot-frame'); if (frame) frame.style.removeProperty('transform'); });
+    });
+  });
+</script>

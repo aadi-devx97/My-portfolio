@@ -9,7 +9,7 @@ const projects = defineCollection({
       title: z.string(),
       summary: z.string(),
       order: z.number(),
-      line: z.enum(['green', 'orange', 'magenta', 'blue', 'amber', 'none']),
+      tint: z.enum(['split', 'hackathon', 'dashboard']),
       stack: z.array(z.string()).default([]),
       liveUrl: z.url().optional(),
       codeUrl: z.url().optional(),

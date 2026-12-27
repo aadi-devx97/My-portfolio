@@ -2,7 +2,7 @@
 title: SplitEasy
 summary: Shared expenses for groups of 2 to 6, with clear who-pays-whom suggestions.
 order: 1
-line: green
+tint: split
 stack:
   - React
   - Express
@@ -10,6 +10,16 @@ stack:
 liveUrl: https://frontend-one-tau-83.vercel.app
 codeUrl: https://github.com/aadi-devx97/splitease-aadi
 demoNote: The first request may take 30 to 40 seconds while the server wakes.
+cover:
+  src: ./cover.png
+  alt: SplitEasy group management workspace
+screenshots:
+  - src: ./expenses.png
+    alt: SplitEasy expense workspace
+    caption: A group expense view with balances and actions.
+  - src: ./groups.png
+    alt: SplitEasy groups view
+    caption: Create and manage expense groups for different plans.
 draft: false
 ---
 

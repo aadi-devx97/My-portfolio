@@ -1,6 +1,6 @@
 # Updating site content
 
-This site is built from markdown project folders and typed data files. Every published project is a station on the home page with its own `/work/<slug>/` case study page.
+This site is built from markdown project folders and typed data files. Every published project receives a glass card on the home page and its own `/work/<slug>/` case study page.
 
 ## Projects (`src/content/projects/`)
 
@@ -15,7 +15,7 @@ The schema is enforced at build time in `src/content.config.ts`:
 | `title` | Yes | Project name |
 | `summary` | Yes | One-sentence description shown on the home page and in meta descriptions |
 | `order` | Yes | Number controlling display order (lowest first) |
-| `line` | Yes | `green`, `orange`, `magenta`, `blue`, `amber`, or `none` |
+| `tint` | Yes | `split`, `hackathon`, or `dashboard`; controls the project glow |
 | `stack` | No | List of technologies (`[]` by default) |
 | `liveUrl` | No | Full URL to the live demo |
 | `codeUrl` | No | Full URL to the source repository |
