@@ -135,7 +135,7 @@ const navLinks = [
       toggle.setAttribute('aria-pressed', String(isDark));
       toggle.setAttribute(
         'aria-label',
-        isDark ? 'Switch to light theme' : 'Switch to dark theme'
+        isDark ? 'Dark theme, switch to light' : 'Light theme, switch to dark'
       );
     }
     if (label) {
@@ -232,6 +232,22 @@ const navLinks = [
           menuBtn.getAttribute('aria-expanded') === 'true'
         ) {
           setMenuOpen(false, true);
+        }
+      },
+      { signal }
+    );
+
+    document.addEventListener(
+      'focusin',
+      (event) => {
+        if (menuBtn.getAttribute('aria-expanded') !== 'true') return;
+        const target = event.target;
+        if (
+          target instanceof Node &&
+          !mobileMenu.contains(target) &&
+          !menuBtn.contains(target)
+        ) {
+          setMenuOpen(false);
         }
       },
       { signal }

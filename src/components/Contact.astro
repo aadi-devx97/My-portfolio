@@ -6,9 +6,7 @@ interface Props {
 }
 
 const { contact } = Astro.props;
-const whatsappHref = contact.whatsappNumber
-  ? `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(contact.whatsappPrefill)}`
-  : null;
+const whatsappHref = `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(contact.whatsappPrefill)}`;
 ---
 
 <section id="contact" class="route-node route-node--terminus contact">
@@ -43,17 +41,9 @@ const whatsappHref = contact.whatsappNumber
       <li class="contact__item">
         <span class="contact__label">WhatsApp</span>
         <div class="contact__value">
-          {
-            whatsappHref ? (
-              <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
-                Message on WhatsApp
-              </a>
-            ) : (
-              <span class="contact__todo">
-                TODO: Add phone number from resume in src/data/contact.ts
-              </span>
-            )
-          }
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
+            Message on WhatsApp
+          </a>
         </div>
       </li>
 
@@ -158,10 +148,5 @@ const whatsappHref = contact.whatsappNumber
   .contact__status {
     font-size: var(--text-xs);
     color: var(--color-text-soft);
-  }
-
-  .contact__todo {
-    color: var(--color-text-soft);
-    font-size: var(--text-sm);
   }
 </style>

@@ -1,6 +1,6 @@
 # Updating site content
 
-This site is built from markdown project folders and typed data files. You do not need to edit components to add, reorder, or hide content.
+This site is built from markdown project folders and typed data files. Every published project is a station on the home page with its own `/work/<slug>/` case study page.
 
 ## Projects (`src/content/projects/`)
 
@@ -14,7 +14,6 @@ The schema is enforced at build time in `src/content.config.ts`:
 | --- | --- | --- |
 | `title` | Yes | Project name |
 | `summary` | Yes | One-sentence description shown on the home page and in meta descriptions |
-| `tier` | Yes | `station` (featured + `/work/<slug>` case study), `stop` (smaller card), or `list` (Other work) |
 | `order` | Yes | Number controlling display order (lowest first) |
 | `line` | Yes | `green`, `orange`, `magenta`, `blue`, `amber`, or `none` |
 | `stack` | No | List of technologies (`[]` by default) |
@@ -27,30 +26,20 @@ The schema is enforced at build time in `src/content.config.ts`:
 
 ### Common project tasks
 
-- **Add a project:** Create `src/content/projects/my-project/index.md` with frontmatter above, plus any WebP screenshots in the same folder. If `tier: station`, a `/work/my-project` case study page is generated automatically from the Markdown body.
+- **Add a project:** Create `src/content/projects/my-project/index.md` with the frontmatter above, plus any WebP screenshots in the same folder. A `/work/my-project/` case study page is generated automatically from the Markdown body.
 - **Edit a project:** Update frontmatter or the Markdown body in `src/content/projects/<slug>/index.md`.
-- **Reorder or change prominence:** Change `order` (sorting) or `tier` (`station`, `stop`, `list`).
+- **Reorder projects:** Change `order` in each project's `index.md`.
 - **Hide a project:** Set `draft: true` in its `index.md`.
 
 ## Site data (`src/data/`)
 
-- **Profile, headline, Japanese line, AI note, Python tools link:** `src/data/profile.ts`
+- **Profile, headline, Japanese line, AI note, resume path:** `src/data/profile.ts`
 - **Skills (4 lines):** `src/data/skills.ts`
 - **Education:** `src/data/education.ts`
 - **Services:** `src/data/services.ts`
 - **Contact (email, WhatsApp, LinkedIn, GitHub):** `src/data/contact.ts`
 
-## Resume, colours, and domain
+## Resume and styling
 
-- **Resume:** Replace `public/resume.pdf` with a file of the same name. (Check before launch whether your phone number should stay in the public PDF.)
+- **Resume:** Replace `public/resume.pdf` with a file of the same name.
 - **Colours and typography:** Edit `src/styles/tokens.css`. Do not hard-code colours in components.
-- **Live site URL:** Update `site` in `astro.config.mjs` before deploying so canonical links, Open Graph URLs, and `sitemap-index.xml` point to your live domain.
-
-## Current TODOs before launch
-
-- Add `whatsappNumber` in `src/data/contact.ts`.
-- Add `liveUrl` and `codeUrl` for SplitEasy (`src/content/projects/spliteasy/index.md`).
-- Add summary, stack, links, and cover screenshot for StudioFlow (`src/content/projects/studioflow/index.md`).
-- Add summary and links for Joineazy (`src/content/projects/joineazy/index.md`).
-- Add retaken WebP screenshots (`cover` and `screenshots`) to the station project folders.
-- Update `site` in `astro.config.mjs` to your production URL.

@@ -1,14 +1,14 @@
 ---
 title: SplitEasy
 summary: Shared expenses for groups of 2 to 6, with clear who-pays-whom suggestions.
-tier: station
 order: 1
 line: green
 stack:
   - React
   - Express
   - MongoDB
-# TODO: Add liveUrl and codeUrl when ready
+liveUrl: https://frontend-one-tau-83.vercel.app
+codeUrl: https://github.com/aadi-devx97/splitease-aadi
 demoNote: The first request may take 30 to 40 seconds while the server wakes.
 draft: false
 ---

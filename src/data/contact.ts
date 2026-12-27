@@ -1,6 +1,6 @@
 export interface ContactData {
   email: string;
-  whatsappNumber: string | null; // TODO: Add WhatsApp number from resume
+  whatsappNumber: string;
   whatsappPrefill: string;
   linkedinUrl: string;
   githubUrl: string;
@@ -9,7 +9,7 @@ export interface ContactData {
 
 export const contact: ContactData = {
   email: 'aadi.jain.x97@gmail.com',
-  whatsappNumber: null,
+  whatsappNumber: '916396190885',
   whatsappPrefill: 'Hi Aadi, I saw your portfolio and want to talk about ',
   linkedinUrl: 'https://www.linkedin.com/in/aadi-jain-a043782b8/',
   githubUrl: 'https://github.com/aadi-devx97',

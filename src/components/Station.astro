@@ -9,11 +9,12 @@ interface Props {
 const { project } = Astro.props;
 const { title, summary, line, stack, liveUrl, codeUrl, demoNote, cover } =
   project.data;
+const caseStudyUrl = `/work/${project.id}/`;
 ---
 
 <article
   id={`station-${project.id}`}
-  class="route-node station"
+  class:list={['route-node', 'station', { 'station--with-media': Boolean(cover) }]}
   data-line={line}
 >
   <span class="route-marker route-marker--station" aria-hidden="true"></span>
@@ -21,7 +22,7 @@ const { title, summary, line, stack, liveUrl, codeUrl, demoNote, cover } =
   <div class="station__grid">
     <div class="station__body">
       <h3 class="station__title">
-        <a class="station__title-link" href={`/work/${project.id}`}>
+        <a class="station__title-link" href={caseStudyUrl}>
           {title}
         </a>
       </h3>
@@ -40,7 +41,7 @@ const { title, summary, line, stack, liveUrl, codeUrl, demoNote, cover } =
       {demoNote && <p class="station__note">{demoNote}</p>}
 
       <div class="station__links">
-        <a href={`/work/${project.id}`}>Read case study</a>
+        <a href={caseStudyUrl}>Read case study</a>
         {liveUrl && (
           <a href={liveUrl} target="_blank" rel="noopener noreferrer">
             Live demo
@@ -54,12 +55,12 @@ const { title, summary, line, stack, liveUrl, codeUrl, demoNote, cover } =
       </div>
     </div>
 
-    <div class="station__media">
-      {
-        cover ? (
+    {
+      cover && (
+        <div class="station__media">
           <a
             class="station__media-link"
-            href={`/work/${project.id}`}
+            href={caseStudyUrl}
             aria-label={`Read ${title} case study`}
           >
             <figure
@@ -71,24 +72,14 @@ const { title, summary, line, stack, liveUrl, codeUrl, demoNote, cover } =
                 src={cover.src}
                 alt={cover.alt}
                 widths={[480, 800]}
-                sizes="(max-width: 48rem) 100vw, 45vw"
+                sizes="(max-width: 48rem) 100vw, 60vw"
                 class="screenshot-frame__img"
               />
             </figure>
           </a>
-        ) : (
-          <div
-            class="screenshot-frame screenshot-frame--missing"
-            data-line={line}
-            transition:name={`project-media-${project.id}`}
-          >
-            <p class="screenshot-frame__placeholder">
-              Screenshot pending — {title}
-            </p>
-          </div>
-        )
-      }
-    </div>
+        </div>
+      )
+    }
   </div>
 </article>
 
@@ -100,8 +91,8 @@ const { title, summary, line, stack, liveUrl, codeUrl, demoNote, cover } =
   }
 
   @media (min-width: 48rem) {
-    .station__grid {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    .station--with-media .station__grid {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
       gap: var(--space-4);
     }
   }
@@ -180,19 +171,5 @@ const { title, summary, line, stack, liveUrl, codeUrl, demoNote, cover } =
   .screenshot-frame__img {
     width: 100%;
     height: auto;
-  }
-
-  .screenshot-frame--missing {
-    aspect-ratio: 16 / 10;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: var(--space-2);
-    text-align: center;
-  }
-
-  .screenshot-frame__placeholder {
-    font-size: var(--text-sm);
-    color: var(--color-text-soft);
   }
 </style>

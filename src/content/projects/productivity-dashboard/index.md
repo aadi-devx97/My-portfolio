@@ -1,7 +1,6 @@
 ---
 title: Productivity Dashboard
 summary: A task workspace with progress, focus list, search, filters and themes.
-tier: station
 order: 3
 line: magenta
 stack:
@@ -10,6 +9,7 @@ stack:
   - TypeScript
   - Express
   - MongoDB
+  - Jest
 liveUrl: https://productivity-dashboard-x.netlify.app/
 codeUrl: https://github.com/aadi-devx97/productivity-dashboard
 demoNote: The first request may take 30 to 40 seconds while the server wakes.
@@ -32,4 +32,4 @@ A React and Vite front end with an Express and MongoDB API, login, and task mana
 ## Testing and next
 
 - **Testing:** 26 backend tests with Jest and Supertest.
-- **Next:** finish the TypeScript migration and fix its one type error.
+- **Next:** finish the TypeScript migration.

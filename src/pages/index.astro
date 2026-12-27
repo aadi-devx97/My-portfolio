@@ -3,8 +3,6 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Station from '../components/Station.astro';
-import StationStop from '../components/StationStop.astro';
-import OtherWork from '../components/OtherWork.astro';
 import Services from '../components/Services.astro';
 import About from '../components/About.astro';
 import Contact from '../components/Contact.astro';
@@ -14,12 +12,9 @@ import { skills } from '../data/skills';
 import { education } from '../data/education';
 import { contact } from '../data/contact';
 
-const allProjects = await getCollection('projects', ({ data }) => !data.draft);
-const sortedProjects = allProjects.sort((a, b) => a.data.order - b.data.order);
-
-const stations = sortedProjects.filter((p) => p.data.tier === 'station');
-const stops = sortedProjects.filter((p) => p.data.tier === 'stop');
-const listProjects = sortedProjects.filter((p) => p.data.tier === 'list');
+const stations = (
+  await getCollection('projects', ({ data }) => !data.draft)
+).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <BaseLayout>
@@ -30,15 +25,6 @@ const listProjects = sortedProjects.filter((p) => p.data.tier === 'list');
       <section id="work" aria-label="Work">
         <h2 class="sr-only">Work</h2>
         {stations.map((project) => <Station project={project} />)}
-        {stops.map((project) => <StationStop project={project} />)}
-        {
-          listProjects.length > 0 && (
-            <OtherWork
-              projects={listProjects}
-              pythonTools={profile.pythonTools}
-            />
-          )
-        }
       </section>
 
       <Services services={services} contact={contact} />

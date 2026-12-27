@@ -5,10 +5,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export async function getStaticPaths() {
   const stations = (
-    await getCollection(
-      'projects',
-      ({ data }) => !data.draft && data.tier === 'station'
-    )
+    await getCollection('projects', ({ data }) => !data.draft)
   ).sort((a, b) => a.data.order - b.data.order);
 
   return stations.map((project, index) => ({
@@ -96,9 +93,9 @@ const {
         }
       </header>
 
-      <div class="case-study__cover">
-        {
-          cover ? (
+      {
+        cover && (
+          <div class="case-study__cover">
             <figure
               class="case-study__frame"
               data-line={line}
@@ -112,28 +109,18 @@ const {
                 class="case-study__img"
               />
             </figure>
-          ) : (
-            <div
-              class="case-study__frame case-study__frame--missing"
-              data-line={line}
-              transition:name={`project-media-${project.id}`}
-            >
-              <p class="case-study__placeholder">
-                Screenshot pending — {title}
-              </p>
-            </div>
-          )
-        }
-      </div>
+          </div>
+        )
+      }
 
       <div class="case-study__prose">
         <Content />
       </div>
 
-      <section class="case-study__gallery" aria-label="Project screenshots">
-        <h2 class="case-study__gallery-title">Screenshots</h2>
-        {
-          screenshots.length > 0 ? (
+      {
+        screenshots.length > 0 && (
+          <section class="case-study__gallery" aria-label="Project screenshots">
+            <h2 class="case-study__gallery-title">Screenshots</h2>
             <div class="case-study__gallery-grid">
               {screenshots.map((shot) => (
                 <figure class="case-study__frame" data-line={line}>
@@ -152,27 +139,23 @@ const {
                 </figure>
               ))}
             </div>
-          ) : (
-            <p class="case-study__placeholder">
-              Additional screenshots pending.
-            </p>
-          )
-        }
-      </section>
+          </section>
+        )
+      }
 
       {
         (prevStation || nextStation) && (
           <nav class="case-study__pager" aria-label="Other case studies">
             <div>
               {prevStation && (
-                <a href={`/work/${prevStation.id}`}>
+                <a href={`/work/${prevStation.id}/`}>
                   ← {prevStation.data.title}
                 </a>
               )}
             </div>
             <div>
               {nextStation && (
-                <a href={`/work/${nextStation.id}`}>
+                <a href={`/work/${nextStation.id}/`}>
                   {nextStation.data.title} →
                 </a>
               )}
@@ -274,21 +257,6 @@ const {
   .case-study__img {
     width: 100%;
     height: auto;
-  }
-
-  .case-study__frame--missing {
-    aspect-ratio: 16 / 9;
-    max-width: 48rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: var(--space-3);
-    text-align: center;
-  }
-
-  .case-study__placeholder {
-    font-size: var(--text-sm);
-    color: var(--color-text-soft);
   }
 
   .case-study__caption {

@@ -1,7 +1,6 @@
 ---
 title: HackathonHub
 summary: A hackathon website with email-verified accounts and team registration.
-tier: station
 order: 2
 line: orange
 stack:
@@ -9,7 +8,9 @@ stack:
   - Tailwind CSS
   - Express
   - MongoDB
-liveUrl: https://hackathon-registration-portal-six.vercel.app/
+  - Zod
+  - Gmail API
+liveUrl: https://hackathon-registration-portal-six.vercel.app
 codeUrl: https://github.com/aadi-devx97/hackathon-registration-portal
 demoNote: The first request may take 30 to 40 seconds while the server wakes.
 draft: false
@@ -21,7 +22,7 @@ Organisers need verified participants and complete team details in one place.
 
 ## What I built
 
-Landing page, sign-up with a one-time code sent by email, login, a four-part registration form (personal, academic, project, team) and a view of the submitted entry. Built with React, Tailwind, Express and MongoDB.
+Landing page, sign-up with a one-time code sent by email via the Gmail API, login, a four-part registration form (personal, academic, project, team) and a view of the submitted entry. Built with React, Tailwind, Express and MongoDB.
 
 ## How it works
 

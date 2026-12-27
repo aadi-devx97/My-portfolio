@@ -25,6 +25,8 @@ const { profile, skills, education } = Astro.props;
         <Image
           src={aadiPhoto}
           alt={profile.name}
+          widths={[280, 560]}
+          sizes="280px"
           width={280}
           height={280}
           class="about__photo"

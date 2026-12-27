@@ -8,7 +8,6 @@ const projects = defineCollection({
     z.object({
       title: z.string(),
       summary: z.string(),
-      tier: z.enum(['station', 'stop', 'list']),
       order: z.number(),
       line: z.enum(['green', 'orange', 'magenta', 'blue', 'amber', 'none']),
       stack: z.array(z.string()).default([]),

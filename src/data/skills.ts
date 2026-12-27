@@ -14,7 +14,7 @@ export const skills: SkillLine[] = [
   },
   {
     category: 'Database & Auth',
-    items: ['MongoDB', 'Mongoose', 'JWT', 'bcrypt', 'Nodemailer'],
+    items: ['MongoDB', 'Mongoose', 'JWT', 'bcrypt', 'Gmail API'],
   },
   {
     category: 'Tooling & Testing',

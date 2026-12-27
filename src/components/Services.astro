@@ -8,9 +8,7 @@ interface Props {
 }
 
 const { services, contact } = Astro.props;
-const whatsappHref = contact.whatsappNumber
-  ? `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(contact.whatsappPrefill)}`
-  : null;
+const whatsappHref = `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(contact.whatsappPrefill)}`;
 ---
 
 <section id="services" class="route-node services">
@@ -39,17 +37,9 @@ const whatsappHref = contact.whatsappNumber
     </div>
 
     <p class="services__cta">
-      {
-        whatsappHref ? (
-          <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
-            Message on WhatsApp
-          </a>
-        ) : (
-          <span class="services__todo">
-            WhatsApp: TODO (add phone number from resume in src/data/contact.ts)
-          </span>
-        )
-      }
+      <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
+        Message on WhatsApp
+      </a>
       {' · '}
       <a href={`mailto:${contact.email}`}>Email {contact.email}</a>
     </p>
@@ -113,9 +103,5 @@ const whatsappHref = contact.whatsappNumber
 
   .services__cta {
     font-size: var(--text-sm);
-  }
-
-  .services__todo {
-    color: var(--color-text-soft);
   }
 </style>

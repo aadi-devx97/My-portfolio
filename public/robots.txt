@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aadi-jain-portfolio.netlify.app/sitemap-index.xml

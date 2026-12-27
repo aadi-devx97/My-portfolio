@@ -1,8 +1,11 @@
 let activeObserver: IntersectionObserver | null = null;
+let scrollAbort: AbortController | null = null;
 
 export function initCurrentSection() {
   activeObserver?.disconnect();
   activeObserver = null;
+  scrollAbort?.abort();
+  scrollAbort = new AbortController();
 
   const sectionIds = ['work', 'about', 'contact'];
   const sections = sectionIds
@@ -31,31 +34,48 @@ export function initCurrentSection() {
     return;
   }
 
-  if (!('IntersectionObserver' in window)) {
-    return;
-  }
-
   const visibleSections = new Set<string>();
 
-  activeObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        const id = entry.target.id;
-        if (entry.isIntersecting) {
-          visibleSections.add(id);
-        } else {
-          visibleSections.delete(id);
-        }
-      });
+  function isAtBottom() {
+    return (
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 48
+    );
+  }
 
-      const firstVisible = sectionIds.find((id) => visibleSections.has(id)) ?? null;
-      setActive(firstVisible);
-    },
-    {
-      rootMargin: '-18% 0px -55% 0px',
-      threshold: 0,
+  function updateActive() {
+    if (isAtBottom()) {
+      setActive('contact');
+      return;
     }
-  );
+    const firstVisible = sectionIds.find((id) => visibleSections.has(id)) ?? null;
+    setActive(firstVisible);
+  }
 
-  sections.forEach((section) => activeObserver?.observe(section));
+  if ('IntersectionObserver' in window) {
+    activeObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const id = entry.target.id;
+          if (entry.isIntersecting) {
+            visibleSections.add(id);
+          } else {
+            visibleSections.delete(id);
+          }
+        });
+        updateActive();
+      },
+      {
+        rootMargin: '-18% 0px -55% 0px',
+        threshold: 0,
+      }
+    );
+
+    sections.forEach((section) => activeObserver?.observe(section));
+  }
+
+  window.addEventListener('scroll', updateActive, {
+    passive: true,
+    signal: scrollAbort.signal,
+  });
 }

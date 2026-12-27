@@ -11,10 +11,6 @@ export interface ProfileData {
   };
   resumeUrl: string;
   resumeFileName: string;
-  pythonTools: {
-    label: string;
-    url: string;
-  };
 }
 
 export const profile: ProfileData = {
@@ -34,8 +30,4 @@ export const profile: ProfileData = {
   },
   resumeUrl: '/resume.pdf',
   resumeFileName: 'Aadi_Jain_Resume.pdf',
-  pythonTools: {
-    label: 'Small Python tools on GitHub',
-    url: 'https://github.com/aadi-devx97',
-  },
 };
