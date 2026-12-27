@@ -16,10 +16,10 @@ cover:
 screenshots:
   - src: ./expenses.png
     alt: SplitEasy expense workspace
-    caption: A group expense view with balances and actions.
+    caption: Record an expense and review the expense history.
   - src: ./groups.png
-    alt: SplitEasy groups view
-    caption: Create and manage expense groups for different plans.
+    alt: SplitEasy settle-up screen with balances and suggested payments
+    caption: Settle-up shows each balance and who should pay whom.
 draft: false
 ---
 

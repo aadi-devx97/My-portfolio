@@ -70,7 +70,7 @@ const caseStudyUrl = `/work/${project.id}/`;
               <Image
                 src={cover.src}
                 alt={cover.alt}
-                widths={[480, 800]}
+                widths={[480, 800, 1200]}
                 sizes="(max-width: 48rem) 100vw, 60vw"
               class="screenshot-frame__img"
               />
@@ -91,7 +91,8 @@ const caseStudyUrl = `/work/${project.id}/`;
     padding: clamp(1.35rem, 3vw, 2.5rem);
     border: 1px solid var(--glass-edge);
     border-radius: clamp(1.5rem, 3vw, 2rem);
-    background: var(--glass);
+    /* Opaque base so stacked cards never show through each other */
+    background: linear-gradient(var(--glass), var(--glass)), var(--color-page);
     box-shadow: var(--shadow-glass), inset 0 1px 0 var(--glass-edge);
     backdrop-filter: blur(22px) saturate(150%);
     -webkit-backdrop-filter: blur(22px) saturate(150%);
@@ -181,15 +182,15 @@ const caseStudyUrl = `/work/${project.id}/`;
   }
   .project-card:hover .screenshot-frame, .project-card:focus-within .screenshot-frame { transform: perspective(1200px) rotateY(-1deg) rotateX(0deg) translateY(-3px); }
   .station__media-link { border-radius: inherit; }
-  .screenshot-frame__img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; }
+  .screenshot-frame__img { display: block; width: 100%; height: auto; }
   @media (min-width: 56rem) and (min-height: 48rem) {
     .project-card { position: sticky; top: 6.25rem; }
     .project-card:nth-child(2) { top: 7.5rem; }
     .project-card:nth-child(3) { top: 8.75rem; }
+    .project-card:focus-within { z-index: 2; }
   }
   @media (prefers-reduced-motion: reduce) { .screenshot-frame { transition: none; transform: none; } }
-  @supports not (backdrop-filter: blur(2px)) { .project-card { background: var(--glass-strong); } }
-</style>
+  </style>
 
 <script>
   document.addEventListener('astro:page-load', () => {

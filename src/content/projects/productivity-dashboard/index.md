@@ -18,11 +18,8 @@ cover:
   alt: Productivity Dashboard overview
 screenshots:
   - src: ./tasks.png
-    alt: Productivity Dashboard task management view
-    caption: Tasks can be reviewed and organised from one workspace.
-  - src: ./theme.png
-    alt: Productivity Dashboard alternate theme
-    caption: Theme support keeps the workspace comfortable in different settings.
+    alt: Productivity Dashboard tasks page
+    caption: Add, search and filter tasks on the tasks page.
 draft: false
 ---
 

@@ -18,11 +18,11 @@ cover:
   alt: HackathonHub landing page
 screenshots:
   - src: ./registration.png
-    alt: HackathonHub registration form
-    caption: Structured registration collects the team information organisers need.
+    alt: HackathonHub landing page call to action and footer
+    caption: The landing page closes with links to register or log in.
   - src: ./submission.png
-    alt: HackathonHub submitted registration view
-    caption: Participants can review their submitted entry.
+    alt: HackathonHub registration form with project and team fields
+    caption: The registration form collects project details and team size.
 draft: false
 ---
 
