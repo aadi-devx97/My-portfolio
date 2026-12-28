@@ -37,11 +37,10 @@ const whatsappHref = `https://wa.me/${contact.whatsappNumber}?text=${encodeURICo
     </div>
 
     <p class="services__cta">
-      <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
-        Message on WhatsApp
+      <a class="btn btn-primary" href={whatsappHref} target="_blank" rel="noopener noreferrer">
+        Discuss a project on WhatsApp
       </a>
-      {' · '}
-      <a href={`mailto:${contact.email}`}>Email {contact.email}</a>
+      <a class="btn btn-secondary" href={`mailto:${contact.email}`}>Email me</a>
     </p>
   </div>
 </section>
@@ -107,6 +106,8 @@ const whatsappHref = `https://wa.me/${contact.whatsappNumber}?text=${encodeURICo
   }
 
   .services__cta {
-    font-size: var(--text-sm);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
   }
 </style>

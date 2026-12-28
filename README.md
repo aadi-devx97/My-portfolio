@@ -25,7 +25,7 @@ src/
 ├── scripts/              # Current-section IntersectionObserver and scroll listener
 └── styles/               # tokens.css and base.css
 public/
-├── favicon.svg           # Theme-aware Line map favicon
+├── favicon.svg           # Ember Glass favicon
 ├── og-preview.png        # 1200x630 Open Graph preview image
 ├── resume.pdf            # Public resume PDF
 └── robots.txt            # Crawler rules and sitemap reference

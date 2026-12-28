@@ -282,6 +282,7 @@ const navLinks = [
   }
 
   .site-header__bar {
+    width: min(100% - 1.5rem, var(--container-max) - 2rem);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -399,9 +400,9 @@ const navLinks = [
     margin: .5rem var(--gutter) 0;
     border: 1px solid var(--glass-edge);
     border-radius: 1rem;
-    background-color: var(--glass-strong);
+    /* Solid base so page content does not show through the menu */
+    background: linear-gradient(var(--glass), var(--glass)), var(--color-page);
     box-shadow: var(--shadow-glass);
-    backdrop-filter: blur(20px);
     padding-block: var(--space-1) var(--space-2);
   }
 
@@ -424,6 +425,11 @@ const navLinks = [
     font-weight: 600;
   }
 
+  /* Resume has no section dot, so indent it to line up with the others */
+  .mobile-menu__link:not([data-section-link]) {
+    padding-left: calc(var(--space-1) + 1rem);
+  }
+
   .mobile-menu__link:hover {
     background-color: var(--color-page);
   }
@@ -442,6 +448,6 @@ const navLinks = [
   }
 
   @supports not (backdrop-filter: blur(2px)) {
-    .site-header__bar, .mobile-menu { background: var(--glass-strong); }
+    .site-header__bar { background: var(--glass-strong); }
   }
 </style>
