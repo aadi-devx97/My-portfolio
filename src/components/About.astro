@@ -1,0 +1,200 @@
+---
+import { Image } from 'astro:assets';
+import aadiPhoto from '../assets/aadi-photo.webp';
+import type { ProfileData } from '../data/profile';
+import type { SkillLine } from '../data/skills';
+import type { EducationData } from '../data/education';
+
+interface Props {
+  profile: ProfileData;
+  skills: SkillLine[];
+  education: EducationData;
+}
+
+const { profile, skills, education } = Astro.props;
+---
+
+<section id="about" class="about">
+
+  <div class="about__inner">
+    <p class="eyebrow">About</p>
+    <h2 class="section-title">A self-taught builder with a business lens.</h2>
+
+    <div class="about__layout">
+      <div class="about__photo-wrap">
+        <Image
+          src={aadiPhoto}
+          alt={profile.name}
+          widths={[280, 560]}
+          sizes="280px"
+          width={280}
+          height={280}
+          class="about__photo"
+        />
+      </div>
+
+      <div class="about__copy">
+        {profile.aboutStory.map((paragraph) => <p>{paragraph}</p>)}
+        <p>{profile.aiNote}</p>
+        <p class="about__japanese">
+          <span lang="ja" class="about__ja-text">{profile.japanese.line}</span>
+          {' — '}
+          {profile.japanese.translation} ({profile.japanese.note})
+        </p>
+      </div>
+    </div>
+
+    <div class="about__details">
+      <div class="about__block">
+        <h3 class="about__subheading">Skills</h3>
+        <dl class="skills-list">
+          {
+            skills.map((line) => (
+              <div class="skills-list__row">
+                <dt class="skills-list__term">{line.category}</dt>
+                <dd class="skills-list__desc">{line.items.join(', ')}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <div class="about__block">
+        <h3 class="about__subheading">Education</h3>
+        <p>
+          <strong>{education.degree}</strong>
+        </p>
+        <p class="about__muted">
+          {education.institution}, {education.location}
+        </p>
+        <p class="about__muted">
+          {education.status} · Expected {education.expectedGraduation}
+        </p>
+        <p class="about__resume">
+          <a
+            class="btn btn-secondary"
+            href={profile.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View resume (PDF)
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about__inner {
+    display: grid;
+    gap: var(--space-4);
+    padding: clamp(1.35rem, 4vw, 3rem);
+    margin-block: var(--section-gap);
+    border: 1px solid var(--glass-edge);
+    border-radius: var(--radius-md);
+    background: var(--glass);
+    box-shadow: var(--shadow-glass), inset 0 1px 0 var(--glass-edge);
+    backdrop-filter: blur(22px) saturate(150%);
+  }
+
+  .about__layout {
+    display: grid;
+    gap: var(--space-3);
+    align-items: start;
+  }
+
+  @media (min-width: 48rem) {
+    .about__layout {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-4);
+    }
+  }
+
+  .about__photo-wrap {
+    max-width: 280px;
+  }
+
+  .about__photo {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    border: 1px solid var(--glass-edge);
+    border-radius: 1.15rem;
+  }
+
+  .about__copy {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .about__ja-text {
+    font-family: var(--font-ja);
+    font-weight: 700;
+  }
+
+  .about__japanese {
+    color: var(--color-text-soft);
+    font-size: var(--text-sm);
+  }
+
+  .about__details {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 48rem) {
+    .about__details {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    }
+  }
+
+  .about__block {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+
+  .about__subheading {
+    font-size: var(--text-body);
+    font-weight: 700;
+  }
+
+  .skills-list {
+    margin: 0;
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .skills-list__row {
+    display: grid;
+    gap: 0.125rem;
+    padding-bottom: var(--space-1);
+    border-bottom: 1px solid var(--glass-edge);
+  }
+
+  .skills-list__row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .skills-list__term {
+    font-weight: 700;
+    font-size: var(--text-sm);
+  }
+
+  .skills-list__desc {
+    margin: 0;
+    color: var(--color-text-soft);
+    font-size: var(--text-sm);
+  }
+
+  .about__muted {
+    color: var(--color-text-soft);
+    font-size: var(--text-sm);
+  }
+
+  .about__resume {
+    padding-top: var(--space-1);
+  }
+</style>

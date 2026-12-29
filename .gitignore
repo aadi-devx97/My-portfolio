@@ -8,6 +8,7 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+.astro/
 dist
 dist-ssr
 *.local
@@ -28,5 +29,7 @@ dist-ssr
 .env.*
 !.env.example
 
+BRIEF.md
+design/ember-glass-prototype.html
 # Astro generated files
 .astro/

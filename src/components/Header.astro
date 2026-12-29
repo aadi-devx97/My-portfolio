@@ -1,0 +1,453 @@
+---
+const navLinks = [
+  { label: 'Work', href: '/#work', section: 'work' },
+  { label: 'About', href: '/#about', section: 'about' },
+  { label: 'Services', href: '/#services', section: 'services' },
+  { label: 'Contact', href: '/#contact', section: 'contact' },
+  { label: 'Resume', href: '/resume.pdf', external: true },
+];
+---
+
+<header class="site-header">
+  <div class="container site-header__bar">
+    <a class="site-header__brand" href="/">Aadi Jain</a>
+
+    <nav class="site-header__desktop-nav" aria-label="Primary">
+      <ul class="site-header__list">
+        {
+          navLinks.map((item) => (
+            <li>
+              <a
+                class="site-header__link"
+                href={item.href}
+                data-section-link={item.section}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noopener noreferrer' : undefined}
+              >
+                {item.section && (
+                  <span class="site-header__dot" aria-hidden="true" />
+                )}
+                <span>{item.label}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <button
+        type="button"
+        class="theme-toggle"
+        data-theme-toggle
+        aria-label="Switch colour theme"
+        aria-pressed="false"
+      >
+        <span class="theme-toggle__icon" aria-hidden="true" data-theme-icon>◐</span>
+        <span class="theme-toggle__label" data-theme-label>Theme</span>
+      </button>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open navigation menu"
+      >
+        <span class="menu-toggle__bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <nav
+    id="mobile-menu"
+    class="mobile-menu"
+    aria-label="Mobile navigation"
+    hidden
+    data-mobile-menu
+  >
+    <div class="container">
+      <ul class="mobile-menu__list">
+        {
+          navLinks.map((item) => (
+            <li>
+              <a
+                class="mobile-menu__link"
+                href={item.href}
+                data-section-link={item.section}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noopener noreferrer' : undefined}
+              >
+                {item.section && (
+                  <span class="site-header__dot" aria-hidden="true" />
+                )}
+                <span>{item.label}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<script>
+  import { initCurrentSection } from '../scripts/current-section';
+
+  const STORAGE_KEY = 'theme';
+
+  function getSystemTheme(): 'light' | 'dark' {
+    return window.matchMedia &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches
+      ? 'dark'
+      : 'light';
+  }
+
+  function getSavedTheme(): 'light' | 'dark' | null {
+    try {
+      const saved = window.localStorage.getItem(STORAGE_KEY);
+      return saved === 'light' || saved === 'dark' ? saved : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function saveTheme(theme: 'light' | 'dark') {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, theme);
+    } catch {
+      // Safe no-op when storage is unavailable or blocked
+    }
+  }
+
+  function applyTheme(theme: 'light' | 'dark') {
+    document.documentElement.dataset.theme = theme;
+    const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+    const label = document.querySelector<HTMLElement>('[data-theme-label]');
+    const icon = document.querySelector<HTMLElement>('[data-theme-icon]');
+
+    if (toggle) {
+      const isDark = theme === 'dark';
+      toggle.setAttribute('aria-pressed', String(isDark));
+      toggle.setAttribute(
+        'aria-label',
+        isDark ? 'Dark theme, switch to light' : 'Light theme, switch to dark'
+      );
+    }
+    if (label) {
+      label.textContent = theme === 'dark' ? 'Dark' : 'Light';
+    }
+    if (icon) {
+      icon.textContent = theme === 'dark' ? '☾' : '☀';
+    }
+  }
+
+  let headerAbort: AbortController | null = null;
+
+  function initHeader() {
+    headerAbort?.abort();
+    headerAbort = new AbortController();
+    const { signal } = headerAbort;
+
+    const initialTheme = getSavedTheme() ?? getSystemTheme();
+    applyTheme(initialTheme);
+
+    const themeBtn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+    themeBtn?.addEventListener(
+      'click',
+      () => {
+        const current =
+          document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+        const next = current === 'dark' ? 'light' : 'dark';
+        saveTheme(next);
+        applyTheme(next);
+      },
+      { signal }
+    );
+
+    if (window.matchMedia) {
+      const media = window.matchMedia('(prefers-color-scheme: dark)');
+      media.addEventListener(
+        'change',
+        (event) => {
+          if (!getSavedTheme()) {
+            applyTheme(event.matches ? 'dark' : 'light');
+          }
+        },
+        { signal }
+      );
+    }
+
+    const menuBtn = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+    const mobileMenu = document.querySelector<HTMLElement>('[data-mobile-menu]');
+
+    if (!menuBtn || !mobileMenu) return;
+
+    function setMenuOpen(open: boolean, restoreFocus = false) {
+      if (!menuBtn || !mobileMenu) return;
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute(
+        'aria-label',
+        open ? 'Close navigation menu' : 'Open navigation menu'
+      );
+      mobileMenu.hidden = !open;
+
+      if (open) {
+        const firstLink = mobileMenu.querySelector<HTMLAnchorElement>('a');
+        firstLink?.focus();
+      } else if (restoreFocus) {
+        menuBtn.focus();
+      }
+    }
+
+    menuBtn.addEventListener(
+      'click',
+      () => {
+        const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+        setMenuOpen(!isOpen);
+      },
+      { signal }
+    );
+
+    mobileMenu.addEventListener(
+      'click',
+      (event) => {
+        const target = event.target as HTMLElement | null;
+        if (target?.closest('a')) {
+          setMenuOpen(false);
+        }
+      },
+      { signal }
+    );
+
+    document.addEventListener(
+      'keydown',
+      (event) => {
+        if (
+          event.key === 'Escape' &&
+          menuBtn.getAttribute('aria-expanded') === 'true'
+        ) {
+          setMenuOpen(false, true);
+        }
+      },
+      { signal }
+    );
+
+    document.addEventListener(
+      'focusin',
+      (event) => {
+        if (menuBtn.getAttribute('aria-expanded') !== 'true') return;
+        const target = event.target;
+        if (
+          target instanceof Node &&
+          !mobileMenu.contains(target) &&
+          !menuBtn.contains(target)
+        ) {
+          setMenuOpen(false);
+        }
+      },
+      { signal }
+    );
+
+    const desktopMedia = window.matchMedia('(min-width: 48rem)');
+    desktopMedia.addEventListener(
+      'change',
+      (event) => {
+        if (event.matches && menuBtn.getAttribute('aria-expanded') === 'true') {
+          setMenuOpen(false);
+        }
+      },
+      { signal }
+    );
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    initHeader();
+    initCurrentSection();
+  });
+</script>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    padding-top: 0.85rem;
+    z-index: 50;
+    pointer-events: none;
+  }
+
+  .site-header__bar {
+    width: min(100% - 1.5rem, var(--container-max) - 2rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    min-height: 3.85rem;
+    padding-inline: 1rem;
+    border: 1px solid var(--glass-edge);
+    border-radius: 999px;
+    background: var(--glass);
+    box-shadow: var(--shadow-glass), inset 0 1px 0 var(--glass-edge);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    pointer-events: auto;
+  }
+
+  .site-header__brand {
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--color-text);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .site-header__brand:hover {
+    text-decoration: underline;
+  }
+
+  .site-header__desktop-nav {
+    display: none;
+  }
+
+  .site-header__list {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    list-style: none;
+    padding: 0;
+  }
+
+  .site-header__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    color: var(--color-text);
+    font-weight: 600;
+    font-size: var(--text-sm);
+    padding-block: var(--space-1);
+  }
+
+  .site-header__dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    border: 2px solid var(--color-text);
+    background-color: transparent;
+    opacity: 0;
+    transition: opacity 150ms ease, background-color 150ms ease;
+  }
+
+  [data-section-link][data-active='true'] .site-header__dot {
+    opacity: 1;
+    background-color: var(--color-text);
+  }
+
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  .theme-toggle,
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--glass-edge);
+    background-color: transparent;
+    color: var(--color-text);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+
+  .theme-toggle:hover,
+  .menu-toggle:hover {
+    border-color: var(--color-text);
+  }
+
+  .menu-toggle {
+    padding: 0.4rem 0.6rem;
+  }
+
+  .menu-toggle__bars {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 1.125rem;
+    height: 0.875rem;
+  }
+
+  .menu-toggle__bars span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: currentColor;
+    border-radius: 1px;
+  }
+
+  .mobile-menu {
+    margin: .5rem var(--gutter) 0;
+    border: 1px solid var(--glass-edge);
+    border-radius: 1rem;
+    /* Solid base so page content does not show through the menu */
+    background: linear-gradient(var(--glass), var(--glass)), var(--color-page);
+    box-shadow: var(--shadow-glass);
+    padding-block: var(--space-1) var(--space-2);
+  }
+
+  .mobile-menu__list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .mobile-menu__link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-inline: var(--space-1);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  /* Resume has no section dot, so indent it to line up with the others */
+  .mobile-menu__link:not([data-section-link]) {
+    padding-left: calc(var(--space-1) + 1rem);
+  }
+
+  .mobile-menu__link:hover {
+    background-color: var(--color-page);
+  }
+
+  @media (min-width: 48rem) {
+    .site-header__desktop-nav {
+      display: block;
+      margin-left: auto;
+      margin-right: var(--space-2);
+    }
+
+    .menu-toggle,
+    .mobile-menu {
+      display: none;
+    }
+  }
+
+  @supports not (backdrop-filter: blur(2px)) {
+    .site-header__bar { background: var(--glass-strong); }
+  }
+</style>

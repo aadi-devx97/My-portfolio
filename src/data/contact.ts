@@ -1,0 +1,17 @@
+export interface ContactData {
+  email: string;
+  whatsappNumber: string;
+  whatsappPrefill: string;
+  linkedinUrl: string;
+  githubUrl: string;
+  githubUsername: string;
+}
+
+export const contact: ContactData = {
+  email: 'aadi.jain.x97@gmail.com',
+  whatsappNumber: '916396190885',
+  whatsappPrefill: 'Hi Aadi, I saw your portfolio and want to talk about ',
+  linkedinUrl: 'https://www.linkedin.com/in/aadi-jain-a043782b8/',
+  githubUrl: 'https://github.com/aadi-devx97',
+  githubUsername: 'aadi-devx97',
+};

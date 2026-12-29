@@ -1,0 +1,210 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, summary, tint, stack, liveUrl, codeUrl, demoNote, cover } =
+  project.data;
+const caseStudyUrl = `/work/${project.id}/`;
+---
+
+<article
+  id={`project-${project.id}`}
+  class:list={['project-card', `project-card--${tint}`, { 'project-card--with-media': Boolean(cover) }]}
+  data-project-card
+>
+  <div class="project-card__glow" aria-hidden="true"></div>
+  <div class="project-card__grid">
+    <div class="project-card__body">
+      <p class="eyebrow">0{project.data.order} · Case study</p>
+      <h3 class="station__title">
+        <a class="station__title-link" href={caseStudyUrl}>
+          {title}
+        </a>
+      </h3>
+      <p class="station__summary">{summary}</p>
+
+      {
+        stack.length > 0 && (
+          <ul class="station__stack" aria-label="Technology stack">
+            {stack.map((tech) => (
+              <li class="station__tech">{tech}</li>
+            ))}
+          </ul>
+        )
+      }
+
+      {demoNote && <p class="station__note">{demoNote}</p>}
+
+      <div class="project-card__links">
+        <a href={caseStudyUrl}>Read case study</a>
+        {liveUrl && (
+          <a href={liveUrl} target="_blank" rel="noopener noreferrer">
+            Live demo
+          </a>
+        )}
+        {codeUrl && (
+          <a href={codeUrl} target="_blank" rel="noopener noreferrer">
+            Source code
+          </a>
+        )}
+      </div>
+    </div>
+
+    {
+      cover && (
+        <div class="project-card__media">
+          <a
+            class="station__media-link"
+            href={caseStudyUrl}
+            aria-label={`Read ${title} case study`}
+          >
+            <figure
+              class="screenshot-frame"
+              transition:name={`project-media-${project.id}`}
+            >
+              <Image
+                src={cover.src}
+                alt={cover.alt}
+                widths={[480, 800, 1200]}
+                sizes="(max-width: 48rem) 100vw, 60vw"
+              class="screenshot-frame__img"
+              />
+            </figure>
+          </a>
+        </div>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .project-card {
+    --project-glow: var(--glow-split);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(1.35rem, 3vw, 2.5rem);
+    border: 1px solid var(--glass-edge);
+    border-radius: clamp(1.5rem, 3vw, 2rem);
+    /* Opaque base so stacked cards never show through each other */
+    background: linear-gradient(var(--glass), var(--glass)), var(--color-page);
+    box-shadow: var(--shadow-glass), inset 0 1px 0 var(--glass-edge);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+  }
+  .project-card--hackathon { --project-glow: var(--glow-hackathon); }
+  .project-card--dashboard { --project-glow: var(--glow-dashboard); }
+  .project-card__glow { position: absolute; z-index: -1; width: 31rem; height: 31rem; border-radius: 50%; right: -16rem; top: -18rem; opacity: .38; background: radial-gradient(circle, var(--project-glow), transparent 68%); filter: blur(3px); }
+  .project-card__grid {
+    display: grid;
+    gap: var(--space-3);
+    align-items: start;
+  }
+
+  @media (min-width: 48rem) {
+    .project-card--with-media .project-card__grid {
+      grid-template-columns: minmax(16rem, 0.82fr) minmax(0, 1.18fr);
+      gap: clamp(1.5rem, 4vw, 3.5rem);
+    }
+  }
+
+  .project-card__body {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .station__title {
+    font-size: var(--text-project);
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .station__title-link {
+    text-decoration: none;
+  }
+
+  .station__title-link:hover {
+    text-decoration: underline;
+  }
+
+  .project-card__media, .station__media-link {
+    display: block;
+    text-decoration: none;
+  }
+
+  .station__summary { color: var(--color-text-soft); }
+
+  .station__stack {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+
+  .station__tech {
+    font-size: var(--text-xs);
+    color: var(--color-text-soft);
+    background-color: color-mix(in srgb, var(--glass-strong) 70%, transparent);
+    border: 1px solid var(--glass-edge);
+    border-radius: 999px;
+    padding: 0.15rem 0.5rem;
+  }
+
+  .station__note {
+    font-size: var(--text-xs);
+    color: var(--color-text-soft);
+  }
+
+  .project-card__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .screenshot-frame {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--glass-edge);
+    border-radius: 1rem;
+    background: var(--glass-strong);
+    box-shadow: 0 30px 45px -28px rgba(0, 0, 0, .7);
+    transform: perspective(1200px) rotateY(-5deg) rotateX(2deg);
+    transition: transform 220ms ease;
+  }
+  .project-card:hover .screenshot-frame, .project-card:focus-within .screenshot-frame { transform: perspective(1200px) rotateY(-1deg) rotateX(0deg) translateY(-3px); }
+  .station__media-link { border-radius: inherit; }
+  .screenshot-frame__img { display: block; width: 100%; height: auto; }
+  @media (min-width: 56rem) and (min-height: 48rem) {
+    .project-card { position: sticky; top: 6.25rem; }
+    .project-card:nth-child(2) { top: 7.5rem; }
+    .project-card:nth-child(3) { top: 8.75rem; }
+    .project-card:focus-within { z-index: 2; }
+  }
+  @media (prefers-reduced-motion: reduce) { .screenshot-frame { transition: none; transform: none; } }
+  </style>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('[data-project-card]').forEach((card) => {
+      card.addEventListener('pointermove', (event) => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const frame = card.querySelector<HTMLElement>('.screenshot-frame');
+        if (!frame) return;
+        const box = card.getBoundingClientRect();
+        const x = (event.clientX - box.left) / box.width - 0.5;
+        const y = (event.clientY - box.top) / box.height - 0.5;
+        frame.style.transform = `perspective(1200px) rotateY(${x * -5 - 3}deg) rotateX(${y * 3}deg) translateY(-3px)`;
+      });
+      card.addEventListener('pointerleave', () => { const frame = card.querySelector<HTMLElement>('.screenshot-frame'); if (frame) frame.style.removeProperty('transform'); });
+    });
+  });
+</script>

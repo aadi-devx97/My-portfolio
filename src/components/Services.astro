@@ -1,0 +1,113 @@
+---
+import type { ServiceItem } from '../data/services';
+import type { ContactData } from '../data/contact';
+
+interface Props {
+  services: ServiceItem[];
+  contact: ContactData;
+}
+
+const { services, contact } = Astro.props;
+const whatsappHref = `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(contact.whatsappPrefill)}`;
+---
+
+<section id="services" class="services">
+
+  <div class="services__inner">
+    <p class="eyebrow">Services</p>
+    <h2 class="section-title">Built to be clear, useful and ready to grow.</h2>
+
+    <div class="services__grid">
+      {
+        services.map((service) => (
+          <article class="service-card">
+            <h3 class="service-card__title">{service.title}</h3>
+            <p class="service-card__desc">{service.description}</p>
+            <ul class="service-card__list">
+              {service.deliverables.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+            <p class="service-card__start">
+              <strong>How to start:</strong> {service.howToStart}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="services__cta">
+      <a class="btn btn-primary" href={whatsappHref} target="_blank" rel="noopener noreferrer">
+        Discuss a project on WhatsApp
+      </a>
+      <a class="btn btn-secondary" href={`mailto:${contact.email}`}>Email me</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .services__inner {
+    display: grid;
+    gap: var(--space-3);
+    padding-block: var(--section-gap);
+  }
+
+  .services__grid {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 48rem) {
+    .services__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .service-card {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+    background: var(--glass);
+    border: 1px solid var(--glass-edge);
+    border-radius: var(--radius-md);
+    padding: clamp(1.4rem, 3vw, 2rem);
+    box-shadow: var(--shadow-glass), inset 0 1px 0 var(--glass-edge);
+    backdrop-filter: blur(18px) saturate(145%);
+    transition: border-color 150ms ease, transform 150ms ease;
+  }
+
+  .service-card:hover,
+  .service-card:focus-within {
+    border-color: var(--color-accent);
+    transform: translateY(-3px);
+  }
+
+  .service-card__title {
+    font-size: var(--text-project);
+    font-weight: 700;
+  }
+
+  .service-card__desc {
+    color: var(--color-text-soft);
+  }
+
+  .service-card__list {
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 0.375rem;
+    font-size: var(--text-sm);
+  }
+
+  .service-card__start {
+    font-size: var(--text-sm);
+    color: var(--color-text-soft);
+    border-top: 1px solid var(--glass-edge);
+    padding-top: var(--space-2);
+  }
+
+  .services__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+</style>

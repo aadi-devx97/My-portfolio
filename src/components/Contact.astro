@@ -1,0 +1,113 @@
+---
+import type { ContactData } from '../data/contact';
+
+interface Props {
+  contact: ContactData;
+}
+
+const { contact } = Astro.props;
+const whatsappHref = `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(contact.whatsappPrefill)}`;
+---
+
+<section id="contact" class="contact">
+
+  <div class="contact__inner">
+    <p class="eyebrow">Let’s talk</p>
+    <h2 class="section-title">Have a role or a project?</h2>
+    <p class="contact__lead">
+      Tell me about the internship or the thing you want built.
+    </p>
+
+    <div class="contact__actions">
+      <a class="btn btn-primary" href={whatsappHref} target="_blank" rel="noopener noreferrer">
+        Message on WhatsApp
+      </a>
+      <a class="btn btn-secondary" href={`mailto:${contact.email}`}>Email me</a>
+      <a class="btn btn-secondary" href={contact.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="btn btn-secondary" href={contact.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+
+    <div class="contact__email">
+      <span>{contact.email}</span>
+      <button type="button" class="btn btn-secondary contact__copy" data-copy-email={contact.email}>
+        Copy email
+      </button>
+      <span class="contact__status" data-copy-status aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const copyButtons = document.querySelectorAll<HTMLButtonElement>('[data-copy-email]');
+
+    copyButtons.forEach((button) => {
+      if (button.dataset.bound === 'true') return;
+      button.dataset.bound = 'true';
+      button.addEventListener('click', async () => {
+        const email = button.dataset.copyEmail;
+        const status = button.parentElement?.querySelector<HTMLElement>('[data-copy-status]');
+        if (!email) return;
+
+        try {
+          await navigator.clipboard.writeText(email);
+          if (status) status.textContent = 'Copied.';
+        } catch {
+          if (status) status.textContent = `Copy manually: ${email}`;
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+  .contact__inner {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: center;
+    padding: clamp(2rem, 6vw, 4.5rem) clamp(1.35rem, 5vw, 4rem);
+    margin-block: var(--section-gap);
+    text-align: center;
+    border: 1px solid var(--glass-edge);
+    border-radius: clamp(1.5rem, 4vw, 2.5rem);
+    background: linear-gradient(125deg, color-mix(in srgb, var(--glass-strong) 86%, transparent), var(--glass));
+    box-shadow: var(--shadow-glass), inset 0 1px 0 var(--glass-edge);
+    backdrop-filter: blur(22px) saturate(150%);
+  }
+
+  .contact__lead {
+    color: var(--color-text-soft);
+  }
+
+  .contact__actions,
+  .contact__email {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+  }
+
+  .contact__email {
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--glass-edge);
+    font-size: var(--text-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .contact__copy {
+    min-height: 2.25rem;
+    padding: 0.25rem 0.75rem;
+    font-size: var(--text-xs);
+  }
+
+  @media (max-width: 30rem) {
+    .contact__actions { flex-direction: column; align-items: stretch; }
+  }
+
+  .contact__status {
+    font-size: var(--text-xs);
+    color: var(--color-text-soft);
+  }
+</style>

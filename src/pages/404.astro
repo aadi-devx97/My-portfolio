@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page not found — Aadi Jain"
+  description="The page you requested could not be found."
+>
+  <section class="not-found">
+    <div class="container not-found__inner">
+      <p class="not-found__code">404</p>
+      <h1 class="not-found__title">Page not found.</h1>
+      <p class="not-found__copy">
+        That route is not on this map. Return to the home page to browse projects, services, and contact details.
+      </p>
+      <p>
+        <a class="btn btn-primary" href="/">Back to home</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-block: var(--section-gap);
+  }
+
+  .not-found__inner {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .not-found__code {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--color-text-soft);
+  }
+
+  .not-found__title {
+    font-size: var(--text-hero);
+    font-weight: 800;
+  }
+
+  .not-found__copy {
+    color: var(--color-text-soft);
+    margin-bottom: var(--space-1);
+  }
+</style>
